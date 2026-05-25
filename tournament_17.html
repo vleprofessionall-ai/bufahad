@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>الكوتش بوفهد المستحيل ⚽</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  :root {
+    --sky: #38bdf8;
+    --sky-light: #7dd3fc;
+    --sky-dark: #0ea5e9;
+    --sky-deep: #0284c7;
+    --sky-bg: #082030;
+    --surface: #0c2a3d;
+    --surface2: #113347;
+    --surface3: #164060;
+    --text: #e0f4ff;
+    --text-muted: #64a8c8;
+    --gold: #fbbf24;
+    --red: #f87171;
+    --green-ok: #34d399;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Cairo', sans-serif; background: var(--sky-bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  /* HEADER */
+  .header {
+    background:
+      radial-gradient(ellipse at top, rgba(56,189,248,0.35), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(251,191,36,0.18), transparent 50%),
+      linear-gradient(135deg, #051624 0%, #0a3454 50%, #0c4170 100%);
+    padding: 24px 16px 22px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(14,165,233,0.35);
+    border-bottom: 1.5px solid rgba(56,189,248,0.3);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+  /* Decorative football field lines */
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 280px; height: 280px;
+    margin: -140px 0 0 -140px;
+    border: 1.5px solid rgba(56,189,248,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 100px; height: 100px;
+    margin: -50px 0 0 -50px;
+    border: 1.5px solid rgba(56,189,248,0.1);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  /* Floating stars */
+  .header-stars {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .header-stars span {
+    position: absolute;
+    color: rgba(251,191,36,0.4);
+    font-size: 8px;
+    animation: twinkle 3s infinite;
+  }
+  .header-stars span:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
+  .header-stars span:nth-child(2) { top: 28%; right: 14%; animation-delay: 0.8s; font-size: 6px; }
+  .header-stars span:nth-child(3) { top: 70%; left: 18%; animation-delay: 1.6s; font-size: 7px; }
+  .header-stars span:nth-child(4) { top: 65%; right: 20%; animation-delay: 0.4s; }
+  .header-stars span:nth-child(5) { top: 12%; right: 38%; animation-delay: 2.2s; font-size: 5px; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  /* Top whistle row */
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .header-line {
+    width: 30px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sky), transparent);
+  }
+  .header-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--sky);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  /* Main title - all on one line */
+  .header-title {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    direction: rtl;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    justify-content: center;
+  }
+  .header-title .word1 {
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(56,189,248,0.6);
+  }
+  .header-title .word2 {
+    background: linear-gradient(135deg, #fbbf24 0%, #fde047 40%, #fbbf24 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    text-shadow: 0 0 30px rgba(251,191,36,0.4);
+    position: relative;
+  }
+  .header-title .word3 {
+    color: var(--sky-light);
+    text-shadow: 0 2px 14px rgba(56,189,248,0.5);
+  }
+  /* Bottom subtitle pill */
+  .header-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 16px;
+    background: rgba(56,189,248,0.1);
+    border-radius: 100px;
+    border: 1px solid rgba(56,189,248,0.25);
+    margin-top: 8px;
+    backdrop-filter: blur(4px);
+  }
+  .header-pill .ball {
+    font-size: 11px;
+    animation: spin 4s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .header-pill .text {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sky-light);
+    letter-spacing: 2.5px;
+  }
+
+  /* TABS */
+  .tabs { display: flex; background: var(--surface); border-bottom: 1px solid rgba(56,189,248,0.12); border-top: none; }
+  .tab { flex: 1; padding: 13px 4px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer; border-bottom: 2.5px solid transparent; border-top: none; transition: all 0.2s; }
+  .tab.active { color: var(--sky); border-bottom-color: var(--sky); background: rgba(56,189,248,0.05); }
+
+  /* PAGES */
+  .page { display: none; padding: 16px; padding-bottom: 40px; }
+  .page.active { display: block; }
+
+  /* CARD */
+  .card { background: var(--surface); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; border: 1px solid rgba(56,189,248,0.12); }
+  .card-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--sky); display: flex; align-items: center; gap: 8px; letter-spacing: 0.3px; }
+
+  /* INPUTS */
+  input, select {
+    width: 100%; padding: 13px 16px;
+    background: var(--surface2);
+    border: 1.5px solid rgba(56,189,248,0.15);
+    border-radius: 12px; color: var(--text);
+    font-family: 'Cairo', sans-serif; font-size: 15px; margin-bottom: 10px;
+    outline: none; transition: border 0.2s, box-shadow 0.2s; direction: rtl;
+  }
+  input:focus, select:focus { border-color: var(--sky); box-shadow: 0 0 0 3px rgba(56,189,248,0.12); }
+  input::placeholder { color: var(--text-muted); }
+  select option { background: var(--surface2); }
+
+  /* BUTTONS */
+  .btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn:active { transform: scale(0.97); }
+  .btn-sky { background: linear-gradient(135deg, var(--sky-dark), var(--sky)); color: #fff; box-shadow: 0 4px 16px rgba(14,165,233,0.3); }
+  .btn-gold { background: linear-gradient(135deg, #d97706, var(--gold)); color: #111; box-shadow: 0 4px 16px rgba(251,191,36,0.25); }
+  .btn-outline { background: transparent; border: 1.5px solid rgba(56,189,248,0.3); color: var(--sky-light); }
+  .btn-outline:hover { background: rgba(56,189,248,0.07); }
+  .btn-sm { width: auto; padding: 10px 16px; font-size: 13px; border-radius: 10px; }
+
+  /* TYPE SELECTOR */
+  .type-selector { display: flex; gap: 10px; margin-bottom: 16px; }
+  .type-btn { flex: 1; padding: 13px 8px; border: 1.5px solid rgba(56,189,248,0.15); border-radius: 12px; background: var(--surface2); color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .type-btn.active { border-color: var(--sky); color: var(--sky); background: rgba(56,189,248,0.08); box-shadow: 0 0 0 3px rgba(56,189,248,0.1); }
+
+  /* TEAM CHIP */
+  .team-chip { display: flex; align-items: center; justify-content: space-between; background: var(--surface2); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 14px; font-weight: 600; border: 1px solid rgba(56,189,248,0.08); }
+  .team-chip .del { color: var(--red); cursor: pointer; font-size: 18px; padding: 0 4px; }
+
+  /* MATCHES */
+  .match-card { background: var(--surface2); border-radius: 14px; padding: 14px 14px 12px; margin-bottom: 10px; border: 1px solid rgba(56,189,248,0.08); transition: border 0.2s; }
+  .match-card:not(.match-played) { border-color: rgba(56,189,248,0.15); }
+  .match-teams { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .match-team { font-size: 16px; font-weight: 900; flex: 1; text-align: center; line-height: 1.3; color: #ffffff; letter-spacing: -0.3px; word-break: break-word; }
+  .match-team.home { text-align: left; direction: rtl; }
+  .match-team.away { text-align: right; direction: rtl; }
+  .match-vs { color: var(--sky); font-size: 11px; font-weight: 900; padding: 5px 8px; background: rgba(56,189,248,0.12); border-radius: 8px; border: 1px solid rgba(56,189,248,0.2); flex-shrink: 0; white-space: nowrap; }
+  .score-inputs { display: flex; align-items: center; gap: 10px; justify-content: center; }
+  .score-input { width: 58px; text-align: center; padding: 10px 6px; margin-bottom: 0; font-size: 22px; font-weight: 900; border-radius: 10px; }
+  .score-sep { font-size: 22px; color: var(--text-muted); }
+  .btn-save-match { width: 100%; margin-top: 10px; padding: 11px; font-size: 13px; border-radius: 10px; }
+  .match-played { opacity: 0.6; }
+  .match-result-badge { text-align: center; font-size: 26px; font-weight: 900; color: var(--sky); letter-spacing: 6px; margin-bottom: 8px; }
+  .round-label { font-size: 11px; color: var(--sky-dark); font-weight: 700; margin: 16px 0 10px; padding: 5px 12px; background: rgba(56,189,248,0.08); border-radius: 8px; display: inline-block; letter-spacing: 0.5px; border: 1px solid rgba(56,189,248,0.12); }
+
+  /* KNOCKOUT */
+  .bracket-round { margin-bottom: 22px; }
+  .bracket-round-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 12px; padding: 7px 14px; background: rgba(251,191,36,0.08); border-radius: 8px; display: inline-block; border: 1px solid rgba(251,191,36,0.15); }
+  .ko-match { background: var(--surface2); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid rgba(56,189,248,0.1); }
+  .ko-match.pending { border-color: rgba(56,189,248,0.2); }
+  .ko-team-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; }
+  .ko-team-name { font-size: 17px; font-weight: 900; flex: 1; color: #ffffff; letter-spacing: -0.3px; }
+  .ko-team-score { font-size: 22px; font-weight: 900; min-width: 36px; text-align: center; }
+  .ko-winner { color: var(--sky); }
+  .ko-loser { opacity: 0.35; }
+  .winner-banner { text-align: center; padding: 24px 20px; background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(56,189,248,0.08)); border-radius: 16px; border: 1.5px solid rgba(251,191,36,0.3); margin-bottom: 18px; }
+  .winner-banner .trophy { font-size: 48px; }
+  .winner-banner .name { font-size: 22px; font-weight: 900; color: var(--gold); margin-top: 8px; }
+  .winner-banner .label { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1px; }
+  .pen-section { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(56,189,248,0.1); }
+  .pen-label { font-size: 11px; color: var(--text-muted); text-align: center; margin-bottom: 8px; }
+
+  /* STANDINGS */
+  .standings-table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+  .standings-table th { background: var(--surface3); color: var(--sky-light); padding: 9px 6px; text-align: center; font-weight: 700; font-size: 12px; }
+  .standings-table th:first-child { border-radius: 0; }
+  .standings-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(56,189,248,0.06); }
+  .standings-table td:first-child { text-align: right; font-weight: 600; }
+  .rank-1 td:first-child { color: var(--gold); }
+  .rank-2 td:first-child { color: #94a3b8; }
+  .rank-3 td:first-child { color: #b45309; }
+
+  /* TOURNAMENT LIST */
+  .tournament-item { background: var(--surface); border-radius: 14px; padding: 16px; margin-bottom: 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; border: 1.5px solid rgba(56,189,248,0.1); transition: all 0.2s; }
+  .tournament-item.selected { border-color: var(--sky); background: rgba(56,189,248,0.05); }
+  .tournament-item:active { transform: scale(0.98); }
+  .t-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .t-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  /* MISC */
+  .empty { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+  .empty .icon { font-size: 52px; margin-bottom: 14px; }
+  .empty p { font-size: 14px; line-height: 1.7; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700; }
+  .badge-sky { background: rgba(56,189,248,0.12); color: var(--sky); border: 1px solid rgba(56,189,248,0.2); }
+  .badge-gold { background: rgba(251,191,36,0.12); color: var(--gold); border: 1px solid rgba(251,191,36,0.2); }
+  .badge-blue { background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.2); }
+  .progress-wrap { background: rgba(56,189,248,0.08); border-radius: 100px; height: 5px; margin: 8px 0; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--sky-dark), var(--sky)); transition: width 0.4s; }
+  .section-label { font-size: 11px; color: var(--text-muted); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .divider { border: none; border-top: 1px solid rgba(56,189,248,0.08); margin: 16px 0; }
+  .info-box { background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.15); border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--sky-light); margin-bottom: 14px; line-height: 1.6; }
+  .dot-divider { border: none; border-top: 1px dashed rgba(56,189,248,0.1); margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-stars">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+  </div>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="header-line"></div>
+      <div class="header-label">THE COACH</div>
+      <div class="header-line"></div>
+    </div>
+    <div class="header-title">
+      <span class="word1">الكوتش</span>
+      <span class="word2">بوفهد</span>
+      <span class="word3">المستحيل</span>
+    </div>
+    <div class="header-pill">
+      <span class="ball">⚽</span>
+      <span class="text">TOURNAMENT MANAGER</span>
+      <span class="ball">⚽</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('home')">🏆 البطولات</div>
+  <div class="tab" onclick="showTab('matches')">📅 المباريات</div>
+  <div class="tab" onclick="showTab('standings')">📊 الترتيب</div>
+</div>
+
+<div class="page active" id="page-home">
+  <div class="card">
+    <div class="card-title">➕ بطولة جديدة</div>
+    <input type="text" id="t-name" placeholder="اسم البطولة" maxlength="40">
+    <div class="section-label" style="margin-bottom:10px">نوع البطولة</div>
+    <div class="type-selector">
+      <div class="type-btn active" id="btn-league" onclick="setType('league')">🏅 دوري<br><small style="font-weight:400;font-size:11px;opacity:0.8">كل فريق يلعب مع الكل</small></div>
+      <div class="type-btn" id="btn-knockout" onclick="setType('knockout')">🥊 كأس<br><small style="font-weight:400;font-size:11px;opacity:0.8">خروج المغلوب</small></div>
+    </div>
+    <div id="knockout-info" class="info-box" style="display:none">⚡ الفريق الخاسر يخرج مباشرة. في حال التعادل تُحدد النتيجة بركلات الترجيح.</div>
+    <div class="section-label">الفرق المشاركة</div>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <input type="text" id="team-input" placeholder="اسم الفريق" style="margin-bottom:0;flex:1" maxlength="25" onkeydown="if(event.key==='Enter')addTeam()">
+      <button class="btn btn-sky btn-sm" onclick="addTeam()" style="width:auto;padding:12px 18px">إضافة</button>
+    </div>
+    <div id="teams-list"></div>
+    <div id="teams-count" style="font-size:12px;color:var(--text-muted);margin-bottom:14px"></div>
+    <div id="saved-teams-section" style="display:none;margin-bottom:14px">
+      <div class="section-label" style="margin-bottom:8px">⭐ فرقك المحفوظة</div>
+      <div id="saved-teams-chips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+    <button class="btn btn-gold" onclick="createTournament()">🚀 إنشاء البطولة وتوزيع الجدول</button>
+  </div>
+  <hr class="divider">
+  <div class="section-label">بطولاتك</div>
+  <div id="tournaments-list">
+    <div class="empty"><div class="icon">🏟</div><p>ما في بطولات بعد<br>أنشئ أول بطولة فوق!</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-matches">
+  <div id="matches-container">
+    <div class="empty"><div class="icon">📅</div><p>اختر بطولة من تبويب البطولات</p></div>
+  </div>
+</div>
+
+<div class="page" id="page-standings">
+  <div id="standings-container">
+    <div class="empty"><div class="icon">📊</div><p>اختر بطولة من تبويب البطولات</p></div>
+  </div>
+</div>
+
+<script>
+let db = JSON.parse(localStorage.getItem('bufahad_db') || '{"tournaments":[]}');
+let currentTournamentId = null;
+let newTeams = [];
+let selectedType = 'league';
+
+function save() { localStorage.setItem('bufahad_db', JSON.stringify(db)); }
+
+function setType(type) {
+  selectedType = type;
+  document.getElementById('btn-league').classList.toggle('active', type==='league');
+  document.getElementById('btn-knockout').classList.toggle('active', type==='knockout');
+  document.getElementById('knockout-info').style.display = type==='knockout' ? 'block' : 'none';
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  ['home','matches','standings'].forEach((t,i)=>{ if(t===tab){ document.querySelectorAll('.tab')[i].classList.add('active'); document.getElementById('page-'+t).classList.add('active'); }});
+  if(tab==='matches') renderMatches();
+  if(tab==='standings') renderStandings();
+}
+
+function addTeam() {
+  const inp = document.getElementById('team-input');
+  const name = inp.value.trim();
+  if(!name) return;
+  if(newTeams.includes(name)){ alert('هذا الفريق مضاف!'); return; }
+  newTeams.push(name); inp.value=''; inp.focus(); renderNewTeams();
+}
+function removeNewTeam(i){ newTeams.splice(i,1); renderNewTeams(); }
+function renderNewTeams(){
+  document.getElementById('teams-list').innerHTML = newTeams.map((t,i)=>`<div class="team-chip"><span>⚽ ${t}</span><span class="del" onclick="removeNewTeam(${i})">✕</span></div>`).join('');
+  document.getElementById('teams-count').textContent = newTeams.length>0 ? `${newTeams.length} فرق مضافة` : '';
+}
+
+function generateRoundRobin(teams){
+  const list=[...teams]; if(list.length%2!==0) list.push('__bye__');
+  const rounds=[]; const half=list.length/2;
+  for(let r=0;r<list.length-1;r++){
+    const round=[];
+    for(let i=0;i<half;i++){ const h=list[i],a=list[list.length-1-i]; if(h!=='__bye__'&&a!=='__bye__') round.push({home:h,away:a,homeScore:null,awayScore:null}); }
+    rounds.push(round); list.splice(1,0,list.pop());
+  } return rounds;
+}
+
+function generateKnockout(teams){
+  const shuffled=[...teams].sort(()=>Math.random()-0.5);
+  let size=1; while(size<shuffled.length) size*=2;
+  while(shuffled.length<size) shuffled.push(null);
+  const rounds=[]; const r1=[];
+  for(let i=0;i<size;i+=2) r1.push({home:shuffled[i],away:shuffled[i+1],homeScore:null,awayScore:null,winner:null,homePen:null,awayPen:null});
+  rounds.push(r1);
+  let prev=r1.length;
+  while(prev>1){ const next=Math.ceil(prev/2); const round=[]; for(let i=0;i<next;i++) round.push({home:null,away:null,homeScore:null,awayScore:null,winner:null,homePen:null,awayPen:null}); rounds.push(round); prev=next; }
+  return rounds;
+}
+
+function koRoundName(total,idx){
+  const rem=total-idx;
+  if(rem===1) return '🏆 النهائي';
+  if(rem===2) return '🥇 نصف النهائي';
+  if(rem===3) return '🥈 ربع النهائي';
+  return `الدور ${idx+1}`;
+}
+
+function advanceKnockout(t,ri,mi){
+  const m=t.koRounds[ri][mi]; if(!m.winner) return;
+  const next=t.koRounds[ri+1]; if(!next) return;
+  const nm=Math.floor(mi/2); const slot=mi%2===0?'home':'away';
+  next[nm][slot]=m.winner;
+}
+
+function createTournament(){
+  const name=document.getElementById('t-name').value.trim();
+  if(!name){ alert('اكتب اسم البطولة'); return; }
+  if(newTeams.length<2){ alert('أضف فريقين على الأقل'); return; }
+  const id=Date.now().toString();
+  const t={id,name,type:selectedType,teams:[...newTeams],createdAt:new Date().toLocaleDateString('ar')};
+  if(selectedType==='league'){ t.rounds=generateRoundRobin(newTeams); }
+  else {
+    t.koRounds=generateKnockout(newTeams);
+    t.koRounds[0].forEach((m,mi)=>{
+      if(m.away===null){m.winner=m.home;m.homeScore=0;m.awayScore=0;advanceKnockout(t,0,mi);}
+      else if(m.home===null){m.winner=m.away;m.homeScore=0;m.awayScore=0;advanceKnockout(t,0,mi);}
+    });
+  }
+  // Save team names
+  t.teams.forEach(name=>saveTeamToFavorites(name));
+  db.tournaments.push(t); save();
+  currentTournamentId=id; newTeams=[]; document.getElementById('t-name').value='';
+  renderNewTeams(); renderTournamentsList(); showTab('matches');
+}
+
+function renderTournamentsList(){
+  const el=document.getElementById('tournaments-list');
+  if(!db.tournaments.length){ el.innerHTML='<div class="empty"><div class="icon">🏟</div><p>ما في بطولات بعد</p></div>'; return; }
+  el.innerHTML=db.tournaments.slice().reverse().map(t=>{
+    let played=0,total=0,typeBadge='';
+    if(t.type==='league'){ total=t.rounds.reduce((s,r)=>s+r.length,0); played=t.rounds.reduce((s,r)=>s+r.filter(m=>m.homeScore!==null).length,0); typeBadge='<span class="badge badge-gold">دوري</span>'; }
+    else{ total=t.koRounds.reduce((s,r)=>s+r.filter(m=>m.home&&m.away).length,0); played=t.koRounds.reduce((s,r)=>s+r.filter(m=>m.winner).length,0); typeBadge='<span class="badge badge-blue">كأس</span>'; }
+    const pct=total?Math.round(played/total*100):0;
+    return `<div class="tournament-item ${currentTournamentId===t.id?'selected':''}" onclick="selectTournament('${t.id}')">
+      <div style="flex:1">
+        <div class="t-name">🏆 ${t.name} ${typeBadge}</div>
+        <div class="t-meta">${t.teams.length} فرق · ${played}/${total} مباراة · ${t.createdAt}</div>
+        <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-right:10px">
+        <span class="badge badge-sky">${pct}%</span>
+        <span onclick="event.stopPropagation();deleteTournament('${t.id}')" style="color:var(--red);font-size:18px;cursor:pointer">🗑</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectTournament(id){ currentTournamentId=id; renderTournamentsList(); showTab('matches'); }
+function deleteTournament(id){
+  if(!confirm('تأكيد حذف البطولة؟')) return;
+  db.tournaments=db.tournaments.filter(t=>t.id!==id);
+  if(currentTournamentId===id) currentTournamentId=null;
+  save(); renderTournamentsList();
+}
+function getTournament(){ return db.tournaments.find(t=>t.id===currentTournamentId); }
+
+function renderMatches(){
+  const el=document.getElementById('matches-container');
+  const t=getTournament();
+  if(!t){ el.innerHTML='<div class="empty"><div class="icon">📅</div><p>اختر بطولة من تبويب البطولات</p></div>'; return; }
+  if(t.type==='league') renderLeagueMatches(el,t); else renderKnockoutMatches(el,t);
+}
+
+function renderLeagueMatches(el,t){
+  let html=`<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:900;">🏆 ${t.name}</div><span class="badge badge-gold">دوري</span></div>`;
+  t.rounds.forEach((round,ri)=>{
+    html+=`<div class="round-label">الجولة ${ri+1}</div>`;
+    round.forEach((m,mi)=>{
+      const played=m.homeScore!==null;
+      html+=`<div class="match-card ${played?'match-played':''}">
+        <div class="match-teams"><div class="match-team home">${m.home}</div><div class="match-vs">⚔️</div><div class="match-team away">${m.away}</div></div>`;
+      if(played){
+        html+=`<div class="match-result-badge">${m.homeScore} — ${m.awayScore}</div>
+          <button class="btn btn-outline btn-save-match" onclick="editLeagueMatch(${ri},${mi})">✏️ تعديل</button>`;
+      } else {
+        html+=`<div class="score-inputs">
+          <input class="score-input" type="number" min="0" max="99" id="h-${ri}-${mi}" placeholder="0">
+          <span class="score-sep">—</span>
+          <input class="score-input" type="number" min="0" max="99" id="a-${ri}-${mi}" placeholder="0">
+        </div>
+        <button class="btn btn-sky btn-save-match" onclick="saveLeagueMatch(${ri},${mi})">💾 حفظ النتيجة</button>`;
+      }
+      html+=`</div>`;
+    });
+  });
+  el.innerHTML=html;
+}
+
+function saveLeagueMatch(ri,mi){
+  const t=getTournament();
+  const h=document.getElementById(`h-${ri}-${mi}`).value, a=document.getElementById(`a-${ri}-${mi}`).value;
+  if(h===''||a===''){alert('أدخل النتيجة كاملة');return;}
+  t.rounds[ri][mi].homeScore=parseInt(h); t.rounds[ri][mi].awayScore=parseInt(a);
+  save(); renderMatches(); renderStandings();
+}
+function editLeagueMatch(ri,mi){ const t=getTournament(); t.rounds[ri][mi].homeScore=null; t.rounds[ri][mi].awayScore=null; save(); renderMatches(); renderStandings(); }
+
+function renderKnockoutMatches(el,t){
+  const champion=t.koRounds[t.koRounds.length-1][0]?.winner;
+  let html=`<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:900;">🏆 ${t.name}</div><span class="badge badge-blue">كأس</span></div>`;
+  if(champion) html+=`<div class="winner-banner"><div class="trophy">🏆</div><div class="name">${champion}</div><div class="label">بطل البطولة</div></div>`;
+  t.koRounds.forEach((round,ri)=>{
+    const real=round.filter(m=>m.home&&m.away); if(!real.length) return;
+    html+=`<div class="bracket-round"><div class="bracket-round-title">${koRoundName(t.koRounds.length,ri)}</div>`;
+    round.forEach((m,mi)=>{
+      if(!m.home||!m.away) return;
+      const played=m.winner!==null; const hw=m.winner===m.home; const aw=m.winner===m.away;
+      html+=`<div class="ko-match ${!played?'pending':''}">
+        <div class="match-teams">
+          <div class="match-team home" style="${played?(hw?'color:var(--sky)':'opacity:0.35'):''}">${m.home}</div>
+          <div class="match-vs">${played?`<span style="font-size:14px;font-weight:900;letter-spacing:2px;color:var(--sky)">${m.homeScore}—${m.awayScore}</span>`:'⚔️'}</div>
+          <div class="match-team away" style="${played?(aw?'color:var(--sky)':'opacity:0.35'):''}">${m.away}</div>
+        </div>`;
+      if(!played){
+        html+=`<div class="score-inputs" style="margin-top:12px">
+          <input class="score-input" type="number" min="0" max="99" id="kh-${ri}-${mi}" placeholder="0">
+          <span class="score-sep">—</span>
+          <input class="score-input" type="number" min="0" max="99" id="ka-${ri}-${mi}" placeholder="0">
+        </div>
+        <div class="pen-section"><div class="pen-label">في حال التعادل — ركلات الترجيح</div>
+          <div class="score-inputs">
+            <input class="score-input" type="number" min="0" max="30" id="kph-${ri}-${mi}" placeholder="ر" style="font-size:14px;width:52px">
+            <span style="color:var(--text-muted);font-size:13px;font-weight:700">ر.ت</span>
+            <input class="score-input" type="number" min="0" max="30" id="kpa-${ri}-${mi}" placeholder="ر" style="font-size:14px;width:52px">
+          </div>
+        </div>
+        <button class="btn btn-sky btn-save-match" onclick="saveKoMatch(${ri},${mi})">💾 حفظ وتأهيل الفائز</button>`;
+      } else {
+        if(m.homePen!==null&&m.awayPen!==null) html+=`<div style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:6px">ركلات الترجيح: ${m.homePen} — ${m.awayPen}</div>`;
+        html+=`<button class="btn btn-outline btn-save-match" onclick="editKoMatch(${ri},${mi})">✏️ تعديل</button>`;
+      }
+      html+=`</div>`;
+    });
+    html+=`</div>`;
+  });
+  el.innerHTML=html;
+}
+
+function saveKoMatch(ri,mi){
+  const t=getTournament(); const m=t.koRounds[ri][mi];
+  const h=document.getElementById(`kh-${ri}-${mi}`).value, a=document.getElementById(`ka-${ri}-${mi}`).value;
+  if(h===''||a===''){alert('أدخل النتيجة');return;}
+  const hs=parseInt(h),as=parseInt(a); m.homeScore=hs; m.awayScore=as;
+  const ph=document.getElementById(`kph-${ri}-${mi}`).value, pa=document.getElementById(`kpa-${ri}-${mi}`).value;
+  if(ph!==''&&pa!==''){m.homePen=parseInt(ph);m.awayPen=parseInt(pa);}
+  if(hs>as) m.winner=m.home;
+  else if(as>hs) m.winner=m.away;
+  else {
+    if(m.homePen!==null&&m.awayPen!==null) m.winner=m.homePen>m.awayPen?m.home:m.away;
+    else{alert('تعادل! أدخل ركلات الترجيح');m.homeScore=null;m.awayScore=null;save();renderMatches();return;}
+  }
+  if(ri+1<t.koRounds.length) advanceKnockout(t,ri,mi);
+  save(); renderMatches(); renderStandings();
+}
+
+function editKoMatch(ri,mi){
+  const t=getTournament(); const m=t.koRounds[ri][mi]; const ow=m.winner;
+  m.homeScore=null;m.awayScore=null;m.winner=null;m.homePen=null;m.awayPen=null;
+  if(ri+1<t.koRounds.length){ const nm=t.koRounds[ri+1][Math.floor(mi/2)]; if(nm.home===ow)nm.home=null; if(nm.away===ow)nm.away=null; clearFromRound(t,ri+1,Math.floor(mi/2)); }
+  save(); renderMatches(); renderStandings();
+}
+function clearFromRound(t,ri,mi){
+  if(ri>=t.koRounds.length) return;
+  const m=t.koRounds[ri][mi]; if(!m) return; const ow=m.winner;
+  m.homeScore=null;m.awayScore=null;m.winner=null;m.homePen=null;m.awayPen=null;
+  if(ow&&ri+1<t.koRounds.length){ const next=t.koRounds[ri+1][Math.floor(mi/2)]; if(next&&next.home===ow)next.home=null; if(next&&next.away===ow)next.away=null; clearFromRound(t,ri+1,Math.floor(mi/2)); }
+}
+
+function renderStandings(){
+  const el=document.getElementById('standings-container');
+  const t=getTournament();
+  if(!t){el.innerHTML='<div class="empty"><div class="icon">📊</div><p>اختر بطولة من تبويب البطولات</p></div>';return;}
+  if(t.type==='league') renderLeagueStandings(el,t); else renderKnockoutStandings(el,t);
+}
+
+function renderLeagueStandings(el,t){
+  const stats={};
+  t.teams.forEach(team=>{stats[team]={p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0};});
+  t.rounds.forEach(round=>round.forEach(m=>{
+    if(m.homeScore===null) return;
+    const h=stats[m.home],a=stats[m.away];
+    h.p++;a.p++;h.gf+=m.homeScore;h.ga+=m.awayScore;a.gf+=m.awayScore;a.ga+=m.homeScore;
+    if(m.homeScore>m.awayScore){h.w++;h.pts+=3;a.l++;}
+    else if(m.homeScore<m.awayScore){a.w++;a.pts+=3;h.l++;}
+    else{h.d++;h.pts++;a.d++;a.pts++;}
+  }));
+  const rows=Object.entries(stats).map(([name,s])=>({name,...s,gd:s.gf-s.ga})).sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);
+  const medals=['🥇','🥈','🥉'];
+  el.innerHTML=`<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:900;">🏆 ${t.name}</div><span class="badge badge-gold">دوري</span></div>
+    <div style="overflow-x:auto;border-radius:12px;overflow:hidden;border:1px solid rgba(56,189,248,0.1)"><table class="standings-table">
+      <thead><tr><th>#</th><th style="text-align:right">الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>له</th><th>عليه</th><th>±</th><th>نقاط</th></tr></thead>
+      <tbody>${rows.map((r,i)=>`<tr class="${i<3?'rank-'+(i+1):''}"><td>${medals[i]||i+1}</td><td style="text-align:right">${r.name}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td style="color:${r.gd>0?'var(--green-ok)':r.gd<0?'var(--red)':'inherit'}">${r.gd>0?'+':''}${r.gd}</td><td style="font-weight:900;color:var(--sky)">${r.pts}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function renderKnockoutStandings(el,t){
+  const champion=t.koRounds[t.koRounds.length-1][0]?.winner;
+  let html=`<div style="margin-bottom:16px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:900;">🏆 ${t.name}</div><span class="badge badge-blue">كأس</span></div>`;
+  if(champion) html+=`<div class="winner-banner"><div class="trophy">🏆</div><div class="name">${champion}</div><div class="label">بطل البطولة</div></div>`;
+  html+=`<div style="overflow-x:auto;border-radius:12px;overflow:hidden;border:1px solid rgba(56,189,248,0.1)"><table class="standings-table"><thead><tr><th>الدور</th><th style="text-align:right">الفريق</th><th>النتيجة</th><th>الحالة</th></tr></thead><tbody>`;
+  t.koRounds.forEach((round,ri)=>{
+    round.forEach(m=>{
+      if(!m.home||!m.away||!m.winner) return;
+      const rn=koRoundName(t.koRounds.length,ri).replace(/[🏆🥇🥈]/g,'').trim();
+      html+=`<tr><td style="font-size:11px">${rn}</td><td style="text-align:right">${m.home}</td><td>${m.homeScore}—${m.awayScore}</td><td style="color:${m.winner===m.home?'var(--green-ok)':'var(--red)'}">${m.winner===m.home?'✅ تأهل':'❌ خرج'}</td></tr>`;
+      html+=`<tr><td style="font-size:11px">${rn}</td><td style="text-align:right">${m.away}</td><td>${m.awayScore}—${m.homeScore}</td><td style="color:${m.winner===m.away?'var(--green-ok)':'var(--red)'}">${m.winner===m.away?'✅ تأهل':'❌ خرج'}</td></tr>`;
+    });
+  });
+  html+=`</tbody></table></div>`;
+  el.innerHTML=html;
+}
+
+// Saved teams
+function getSavedTeams(){ return JSON.parse(localStorage.getItem('saved_teams')||'[]'); }
+function saveTeamToFavorites(name){ const s=getSavedTeams(); if(!s.includes(name)){ s.push(name); localStorage.setItem('saved_teams',JSON.stringify(s)); } renderSavedTeams(); }
+function removeSavedTeam(name){ const s=getSavedTeams().filter(t=>t!==name); localStorage.setItem('saved_teams',JSON.stringify(s)); renderSavedTeams(); }
+function addSavedTeamToList(name){ if(!newTeams.includes(name)){ newTeams.push(name); renderNewTeams(); } }
+
+function renderSavedTeams(){
+  const saved=getSavedTeams();
+  const sec=document.getElementById('saved-teams-section');
+  const chips=document.getElementById('saved-teams-chips');
+  if(!saved.length){ sec.style.display='none'; return; }
+  sec.style.display='block';
+  chips.innerHTML=saved.map(t=>`
+    <div style="display:flex;align-items:center;gap:4px;background:var(--surface2);border:1px solid rgba(56,189,248,0.15);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:600;cursor:pointer" onclick="addSavedTeamToList('${t}')">
+      <span>⚽ ${t}</span>
+      <span onclick="event.stopPropagation();removeSavedTeam('${t}')" style="color:var(--red);font-size:14px;margin-right:2px">×</span>
+    </div>`).join('');
+}
+
+// Auto-save teams from all tournaments
+function syncSavedTeams(){
+  const all=new Set(getSavedTeams());
+  db.tournaments.forEach(t=>t.teams.forEach(team=>all.add(team)));
+  localStorage.setItem('saved_teams',JSON.stringify([...all]));
+}
+
+syncSavedTeams();
+renderSavedTeams();
+renderTournamentsList();
+if(db.tournaments.length) currentTournamentId=db.tournaments[db.tournaments.length-1].id;
+</script>
+</body>
+</html>
